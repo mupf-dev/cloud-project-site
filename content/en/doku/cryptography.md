@@ -55,7 +55,7 @@ The internal PKI is hierarchical: **platform root CA → region CA → cell CA �
 - **Root key:** during initialization, the root key is split into **k-of-n recovery shares** (Shamir). In the `bsi-strict` profile the online copy is deleted once the region CA has been issued; the root can then only be reconstructed through a ceremony under the four-eyes principle.
 - CA keys are stored wrapped in the key management service; signing happens only on control nodes.
 
-Keys are preferably held in the **TPM 2.0**. Devices without a TPM unlock their disk via a **network-bound threshold release** by the cell.
+Keys are preferably held in the **TPM 2.0**. The target for devices without a TPM is a **network-bound threshold release** of the disk by the cell. Until then, an installation without TPM 2.0 is only possible in the operating profile `homelab`, with a selectable protection mode for the state partition (see [Conformity](conformity.html#homelab-schutzarten)).
 
 ## Data at rest and key hierarchy
 

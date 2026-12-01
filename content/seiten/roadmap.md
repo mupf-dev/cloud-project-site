@@ -75,7 +75,7 @@ Unveränderliches Knoten-Betriebssystem für amd64 und arm64 (UEFI). `/usr` ist 
 per dm-verity gegen Veränderung gesichert, es gibt zwei Slots (A/B) für Updates. Kernel, Initrd und
 Kommandozeile stecken in einem signierten Unified Kernel Image; signiert wird mit eigenen
 Secure-Boot-Schlüsseln. Die Zustandspartition ist mit LUKS2 verschlüsselt und an TPM 2.0 gebunden;
-ohne TPM ist nur das Profil „homelab“ mit Passphrase erlaubt. Ein Health-Gate prüft nach jedem Start,
+ohne TPM ist nur das Profil „homelab“ erlaubt, mit wählbarer Schutzart (Standard: Schlüsseldatei, als unsicher gekennzeichnet; alternativ Passphrase oder unverschlüsselt). Ein Health-Gate prüft nach jedem Start,
 ob der Knoten gesund ist – sonst fällt der Bootloader nach drei Versuchen auf den alten Slot zurück.
 Ab Werk gibt es kein Login, kein SSH und keinen Paketmanager; eingehend gilt „alles verboten“.
 
@@ -319,7 +319,7 @@ Kurzfristig, bis zum Meilenstein **„Kabel rein → Knoten im Cluster“** (gep
 <li><strong>Installer über Netzboot</strong><span class="status-plan">Geplant</span><p>Der PXE-Pfad: Netzboot, Erkennung, Freigabe und Installation ohne USB-Stick.</p></li>
 <li><strong>Zweiter Knoten per Netzboot</strong><span class="status-plan">Geplant</span><p>Ein zweites Notebook bootet per Kabel, wird adoptiert und installiert; dabei Messung des Wechsels der DNS-Adressen.</p></li>
 <li><strong>Meilenstein „Kabel rein → Knoten im Cluster“</strong><span class="status-plan">Geplant · Q1 2027</span><p>Ein neuer Knoten wird allein per Netzwerkkabel aufgenommen und installiert – auf echter Hardware nachgewiesen.</p></li>
-<li><strong>Entsperrung ohne TPM</strong><span class="status-plan">Geplant</span><p>Knoten ohne TPM entsperren ihre Zustandspartition über vertraute Cluster-Knoten im Netz statt per Passphrase.</p></li>
+<li><strong>Entsperrung ohne TPM</strong><span class="status-plan">Geplant</span><p>Knoten ohne TPM entsperren ihre Zustandspartition über vertraute Cluster-Knoten im Netz statt per Schlüsseldatei oder Passphrase.</p></li>
 <li><strong>Restpunkte Fundament</strong><span class="status-plan">Geplant</span><p>Zertifikatssperrung im Handshake, vom Agenten erzeugte Firewall-Regeln, Messung der Root-Helfer im Image.</p></li>
 </ul>
 :::

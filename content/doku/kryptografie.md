@@ -54,7 +54,7 @@ Die interne PKI ist hierarchisch: **Plattform-Root-CA → Regions-CA → Zellen-
 - **Root-Schlüssel:** Bei der Initialisierung wird der Root-Schlüssel in **k-aus-n-Wiederherstellungsanteile** (Shamir) zerlegt. Im Profil `bsi-strict` wird die Online-Kopie nach Ausstellung der Regions-CA gelöscht; der Root ist dann nur per Zeremonie im Vier-Augen-Prinzip rekonstruierbar.
 - CA-Schlüssel liegen gewrappt in der Schlüsselverwaltung; signiert wird nur auf Steuerungsknoten.
 
-Schlüssel werden bevorzugt im **TPM 2.0** gehalten. Geräte ohne TPM entsperren ihren Datenträger über eine **netzgebundene Schwellwert-Freigabe** durch die Zelle.
+Schlüssel werden bevorzugt im **TPM 2.0** gehalten. Zielbild für Geräte ohne TPM ist eine **netzgebundene Schwellwert-Freigabe** des Datenträgers durch die Zelle. Bis dahin ist eine Installation ohne TPM 2.0 nur im Betriebsprofil `homelab` möglich, mit wählbarer Schutzart der Zustandspartition (siehe [Konformität](konformitaet.html#homelab-schutzarten)).
 
 ## Daten at rest und Schlüsselhierarchie
 
